@@ -1,0 +1,42 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Inventory Management System</title>
+    </head>
+    <body>
+        <div data-include="includes/header.html"></div>
+        <div data-include="includes/nav.html"></div>
+        <main>
+            <section>
+                <h2>Welcome to Inventory Management System!</h2>
+                <p>Access Menu option above to get started.</p>
+            </section>
+
+            <section>
+                <h1>Register yourself</h1>
+                <div class="register">
+                    <form action="php/registration.php" method="post">
+                        <label for="fname">First Name </label>
+                        <input type="text" id="fname">
+                        <label for="lname">Last Name </label>
+                        <input type="text" id="lname">
+                        <label for="email">Email </label>
+                        <input type="email" id="email">
+                        <label for="pass0">Password </label>
+                        <input type="password" id="pass0">
+                        <label for="pass1">Confirm Password </label>
+                        <input type="password" id="pass1">
+
+                        <button type="submit" value="Sign Up">Sign up</button>
+
+                    </form>
+                </div>
+            </section>
+        </main>
+        <div data-include="includes/footer.html"></div>
+        <script src="New folder/include-html.js" defer></script>
+        <script src="validation.js" defer></script>
+    </body>
+    </html>

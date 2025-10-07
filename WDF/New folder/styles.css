@@ -1,0 +1,378 @@
+/* Global styles for the entire page 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    background-color: #f4f7f9;
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Header styles */
+header {
+    background-color: #004d40;
+    color: #fff;
+    padding: 2rem 1rem;
+    text-align: center;
+    border-bottom: 5px solid #002d25;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+header p {
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+/* Navigation bar styles */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.Brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #004d40;
+}
+
+.navbar-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.navbar-links a {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #555;
+    padding: 0.5rem 0;
+    position: relative;
+}
+
+.navbar-links a:hover {
+    color: #004d40;
+}
+
+.navbar-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #004d40;
+    transition: width 0.3s ease;
+}
+
+.navbar-links a:hover::after {
+    width: 100%;
+}
+
+/* Main content styles */
+main {
+    padding: 2rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2rem;
+}
+
+section h2, section h1 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: #004d40;
+}
+
+section p {
+    text-align: center;
+    color: #555;
+}
+
+/* Styles for the .register div (as requested) */
+.register {
+    width: 100%;
+    max-width: 500px;
+    margin: 2rem auto 0; /* Add margin-top for spacing from the h1 */
+    padding: 2rem;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.register h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 1.5rem;
+}
+
+.register form {
+    display: flex;
+    flex-direction: column;
+}
+
+.register label {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.register input[type="text"],
+.register input[type="email"],
+.register input[type="password"] {
+    padding: 0.75rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.register input[type="text"]:focus,
+.register input[type="email"]:focus,
+.register input[type="password"]:focus {
+    outline: none;
+    border-color: #004d40;
+    box-shadow: 0 0 5px rgba(0, 77, 64, 0.3);
+}
+
+.register button[type="submit"] {
+    padding: 0.75rem;
+    background-color: #004d40;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.register button[type="submit"]:hover {
+    background-color: #002d25;
+    transform: translateY(-2px);
+}
+
+/* Styles for the .signin div */
+.signin {
+    width: 100%;
+    max-width: 400px;
+    margin: 2rem auto 0;
+    padding: 2rem;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.signin form {
+    display: flex;
+    flex-direction: column;
+}
+
+.signin label {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.signin input[type="email"],
+.signin input[type="password"] {
+    padding: 0.75rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.signin input[type="email"]:focus,
+.signin input[type="password"]:focus {
+    outline: none;
+    border-color: #004d40;
+    box-shadow: 0 0 5px rgba(0, 77, 64, 0.3);
+}
+
+.signin button[type="submit"] {
+    padding: 0.75rem;
+    background-color: #004d40;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.signin button[type="submit"]:hover {
+    background-color: #002d25;
+    transform: translateY(-2px);
+}
+
+.form-link {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.form-link a {
+    color: #004d40;
+    font-weight: 500;
+}
+
+.form-link a:hover {
+    text-decoration: underline;
+}
+
+/* Footer styles */
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+    border-top: 5px solid #111;
+}
+
+/* Hero section */
+.hero {
+    background: linear-gradient(180deg, rgba(0,77,64,0.06), rgba(0,77,64,0.02));
+    padding: 3rem 1rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.hero .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+}
+.hero h2 {
+    font-size: 2rem;
+    color: #004d40;
+    margin-bottom: 0.5rem;
+}
+.hero .lead {
+    color: #555;
+    margin-bottom: 1rem;
+}
+
+.primary-cta {
+    display: inline-block;
+    background-color: #004d40;
+    color: #fff;
+    padding: 0.75rem 1.2rem;
+    border-radius: 6px;
+    font-weight: 700;
+    margin-right: 0.5rem;
+}
+.primary-cta:hover { background-color: #00332a; }
+.secondary-cta {
+    display: inline-block;
+    background-color: transparent;
+    border: 2px solid #004d40;
+    color: #004d40;
+    padding: 0.65rem 1rem;
+    border-radius: 6px;
+    font-weight: 600;
+}
+.secondary-cta:hover { background-color: rgba(0,77,64,0.06); }
+
+/* Skip to content link (visually unobtrusive but keyboard accessible) */
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+.skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+    width: auto;
+    height: auto;
+    background: #fff;
+    padding: 0.5rem;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+/* Simple slider image styling */
+.image-slider {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: 1rem 0.25rem;
+}
+.image-slider a {
+    flex: 0 0 auto;
+    width: 140px;
+    text-align: center;
+    border-radius: 8px;
+    background: #fff;
+    padding: 0.5rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.04);
+}
+.image-slider img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .navbar-links {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+/*footer section styling
+*/
+
+footer .footer-section p a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #f4f7f9;
+    border-bottom: 2px solid transparent; 
+    transition: border-bottom-color 0.3s ease;
+}
+
+footer .footer-section p a:hover {
+    border-bottom-color: #f4f7f9;
+}

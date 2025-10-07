@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Categories - Inventory Management System</title>
+    <style>
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .category-card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            padding: 1.5rem;
+            text-align: center;
+            transition: box-shadow 0.3s;
+        }
+        .category-card:hover {
+            box-shadow: 0 8px 24px rgba(0,77,64,0.12);
+        }
+        .category-card img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+        }
+        .category-card a {
+            color: #004d40;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: block;
+            margin-top: 0.5rem;
+        }
+        .category-card a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div data-include="includes/header.html"></div>
+    <div data-include="includes/nav.html"></div>
+    <main>
+        <div class="categories-grid">
+            <div class="category-card">
+                <img src="img/categories/accessories.jpg" alt="Accessories">
+                <a href="accessories.html">Accessories</a>
+            </div>
+            <div class="category-card">
+                <img src="img/categories/audio.jpg" alt="Audio">
+                <a href="audio.html">Audio</a>
+            </div>
+            <div class="category-card">
+                <img src="img/categories/computing.jpg" alt="Computing">
+                <a href="computing.html">Computing</a>
+            </div>
+            <div class="category-card">
+                <img src="img/categories/electronics.jpg" alt="Electronics">
+                <a href="electronics.html">Electronics</a>
+            </div>
+            <div class="category-card">
+                <img src="img/categories/furniture.jpg" alt="Furniture">
+                <a href="furniture.html">Furniture</a>
+            </div>
+            <div class="category-card">
+                <img src="img/categories/lighting.jpg" alt="Lighting">
+                <a href="lighting.html">Lighting</a>
+            </div>
+            <div class="category-card">
+                <img src="img/categories/others.jpg" alt="Others">
+                <a href="others.html">Others</a>
+            </div>
+            <div class="category-card">
+                <img src="img/categories/stationery.jpg" alt="Stationery">
+                <a href="stationery.html">Stationery</a>
+            </div>
+            <div class="category-card">
+                <img src="img/categories/storage.jpg" alt="Storage">
+                <a href="storage.html">Storage</a>
+            </div>
+            <div class="category-card">
+                <img src="img/categories/wearables.jpg" alt="Wearables">
+                <a href="wearables.html">Wearables</a>
+            </div>
+        </div>
+    </main>
+    <div data-include="includes/footer.html"></div>
+    <script src="New folder/include-html.js" defer></script>
+</body>
+</html>

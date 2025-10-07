@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendors | Inventory Management System</title>
+    <style>
+    /* Vendors page - fully scoped so global styles remain unchanged */
+    .vendors-page-wrapper { font-family: inherit; color: inherit; }
+    .vendors-page-wrapper main { padding: 1.25rem; }
+    .vendors-page-wrapper .vendor-section { background: #fff; border-radius:8px; padding:1rem; max-width:1100px; margin:0 auto; box-shadow:0 4px 14px rgba(0,0,0,0.04); }
+    .vendors-page-wrapper h2 { color: #004d40; margin:0 0 .5rem 0; }
+
+    /* Buttons use main theme color and are scoped */
+    .vendors-page-wrapper .btn { display:inline-flex; align-items:center; gap:.5rem; padding:.5rem .9rem; border-radius:6px; font-weight:700; cursor:pointer; border:none; }
+    .vendors-page-wrapper .btn:focus { outline:3px solid rgba(0,77,64,0.14); }
+    .vendors-page-wrapper .btn--primary { background:#004d40; color:#fff; }
+    .vendors-page-wrapper .btn--primary:hover { background:#003526; }
+    .vendors-page-wrapper .btn--accent { background:#00796b; color:#fff; }
+    .vendors-page-wrapper .btn--danger { background:#d32f2f; color:#fff; }
+    .vendors-page-wrapper .btn--ghost { background:transparent; color:#004d40; border:1px solid rgba(0,77,64,0.08); }
+
+    /* Controls, table and responsive tweaks */
+    .vendors-controls { display:flex; gap:1rem; align-items:center; margin:.75rem 0; }
+    .vendors-controls input[type="search"]{ padding:.5rem .75rem; border-radius:6px; border:1px solid #ccc; }
+    .vendors-table{ width:100%; border-collapse:collapse; margin-top:.75rem; }
+    .vendors-table th, .vendors-table td{ padding:.75rem; border-bottom:1px solid #eee; text-align:left; }
+    .vendors-table th{ color:#004d40; font-weight:700; }
+    .vendors-empty{ color:#666; padding:2rem; text-align:center; background:#fff; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.03); }
+    @media (max-width:700px){ .vendors-controls{flex-direction:column;align-items:stretch} .vendors-table td:nth-child(3){display:none} }
+    </style>
+</head>
+<body>
+    <div data-include="includes/header.html"></div>
+    <div data-include="includes/nav.html"></div>
+
+        <!-- vendor styles are in head above; body-specific styles not required -->
+    <main>
+        <section class="vendor-section vendors-page-wrapper">
+            <h2>Vendor List</h2>
+
+            <div class="controls">
+            <div class="vendors-hero">
+                <h2>Vendors</h2>
+                <p>Manage registered vendors. Vendors who sign in will appear here. You can add, edit, deactivate or remove vendors.</p>
+                <div style="margin-top:.5rem">
+                    <button id="openModalBtn" class="btn btn--primary">+ Add Vendor</button>
+                    <button id="importSampleBtn" class="btn btn--ghost">Load sample</button>
+                </div>
+            </div>
+
+            <div class="vendors-controls">
+                <input id="vendorSearch" type="search" placeholder="Search vendors by name or email..." aria-label="Search vendors">
+                <div style="margin-left:auto">
+                    <button id="exportBtn" class="btn btn--accent">Export JSON</button>
+                </div>
+            </div>
+
+            <div id="vendorsContainer">
+                <!-- vendors table inserted here -->
+            </div>
+
+            <!-- Add / Edit Modal (hidden) -->
+            <div id="vendorModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.35); align-items:center; justify-content:center; z-index:1000;">
+                <div style="background:#fff; padding:1rem 1.25rem; border-radius:8px; width:clamp(280px,60%,600px); box-shadow:0 8px 30px rgba(0,0,0,0.12)">
+                    <h3 id="modalTitle">Add Vendor</h3>
+                    <form id="vendorForm">
+                        <input type="hidden" id="modalVendorId">
+                        <div style="display:flex;gap:.5rem;flex-direction:column;margin-top:.5rem">
+                            <label>Name <input id="modalVendorName" required placeholder="Vendor name" style="padding:.5rem;border:1px solid #ccc;border-radius:6px"></label>
+                            <label>Email <input id="modalVendorEmail" type="email" required placeholder="vendor@example.com" style="padding:.5rem;border:1px solid #ccc;border-radius:6px"></label>
+                            <label>Phone <input id="modalVendorPhone" placeholder="Optional" style="padding:.5rem;border:1px solid #ccc;border-radius:6px"></label>
+                        </div>
+                        <div style="margin-top:.75rem; display:flex; gap:.5rem; justify-content:flex-end">
+                            <button type="button" id="cancelModal" class="btn btn--ghost">Cancel</button>
+                            <button type="submit" class="btn btn--primary">Save</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <table id="vendorTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Vendor Name</th>
+                        <th>Contact</th>
+                        <th>Email</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Dynamic rows will appear here -->
+                </tbody>
+            </table>
+
+            <div class="add-vendor">
+                <h3>Add New Vendor</h3>
+                <input type="text" id="vendorName" placeholder="Vendor Name">
+                <input type="text" id="vendorContact" placeholder="Contact No.">
+                <input type="email" id="vendorEmail" placeholder="Email">
+                <button id="addBtn">Add Vendor</button>
+            </div>
+        </section>
+    </main>
+
+    <div data-include="includes/footer.html"></div>
+    <script src="New folder/include-html.js" defer></script>
+    <script>
+    (function(){
+        const STORAGE_KEY = 'ims_vendors_v1';
+
+        function qs(sel, root=document){ return root.querySelector(sel); }
+        function qsa(sel, root=document){ return Array.from(root.querySelectorAll(sel)); }
+
+        // Elements
+        const vendorsContainer = qs('#vendorsContainer');
+        const vendorModal = qs('#vendorModal');
+        const openModalBtn = qs('#openModalBtn');
+        const cancelModalBtn = qs('#cancelModal');
+        const vendorForm = qs('#vendorForm');
+        const modalTitle = qs('#modalTitle');
+        const searchInput = qs('#vendorSearch');
+        const importSampleBtn = qs('#importSampleBtn');
+        const exportBtn = qs('#exportBtn');
+
+        // Modal inputs
+        const modalId = qs('#modalVendorId');
+        const modalName = qs('#modalVendorName');
+        const modalEmail = qs('#modalVendorEmail');
+        const modalPhone = qs('#modalVendorPhone');
+
+        // Data
+        let vendors = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || [];
+
+        function persist(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(vendors)); }
+
+        function render(){
+            if(!vendors.length){
+                vendorsContainer.innerHTML = '<div class="vendors-empty">No vendors yet. Use "Add Vendor" to create one or load sample data.</div>';
+                return;
+            }
+
+            const term = (searchInput.value || '').toLowerCase();
+            const rows = vendors.filter(v => !term || v.name.toLowerCase().includes(term) || v.email.toLowerCase().includes(term))
+                .map(v => `
+                    <tr data-id="${v.id}">
+                        <td>${v.id}</td>
+                        <td>${escapeHtml(v.name)}</td>
+                        <td>${escapeHtml(v.phone || '')}</td>
+                        <td>${escapeHtml(v.email)}</td>
+                        <td class="actions">
+                            <button class="btn btn--ghost" data-action="edit" data-id="${v.id}">Edit</button>
+                            <button class="btn btn--danger" data-action="delete" data-id="${v.id}">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+
+            vendorsContainer.innerHTML = `
+                <table class="vendors-table" aria-live="polite">
+                    <thead><tr><th>ID</th><th>Vendor</th><th>Phone</th><th>Email</th><th>Actions</th></tr></thead>
+                    <tbody>${rows}</tbody>
+                </table>
+            `;
+
+            // wire action buttons
+            qsa('button[data-action]', vendorsContainer).forEach(btn => {
+                btn.addEventListener('click', (e)=>{
+                    const id = Number(btn.getAttribute('data-id'));
+                    const action = btn.getAttribute('data-action');
+                    if(action === 'edit') openEditModal(id);
+                    if(action === 'delete') { if(confirm('Delete vendor?')) deleteVendor(id); }
+                });
+            });
+        }
+
+        function escapeHtml(s){ return (s||'').toString().replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+        function deleteVendor(id){ vendors = vendors.filter(v=>v.id!==id); persist(); render(); }
+
+        function openEditModal(id){
+            const v = vendors.find(x=>x.id===id); if(!v) return;
+            modalId.value = v.id; modalName.value = v.name; modalEmail.value = v.email; modalPhone.value = v.phone || '';
+            modalTitle.textContent = 'Edit Vendor'; vendorModal.style.display = 'flex';
+        }
+
+        function openAddModal(){ modalId.value=''; modalName.value=''; modalEmail.value=''; modalPhone.value=''; modalTitle.textContent='Add Vendor'; vendorModal.style.display='flex'; }
+
+        function closeModal(){ vendorModal.style.display='none'; }
+
+        vendorForm.addEventListener('submit', (e)=>{
+            e.preventDefault();
+            const id = modalId.value ? Number(modalId.value) : null;
+            const name = modalName.value.trim();
+            const email = modalEmail.value.trim();
+            const phone = modalPhone.value.trim();
+            if(!name || !email){ alert('Please provide name and email'); return; }
+            if(id){
+                const idx = vendors.findIndex(v=>v.id===id); if(idx!==-1){ vendors[idx]= {...vendors[idx], name, email, phone }; }
+            } else {
+                const newId = vendors.length ? vendors[vendors.length-1].id + 1 : 1;
+                vendors.push({ id:newId, name, email, phone });
+            }
+            persist(); render(); closeModal();
+        });
+
+        cancelModalBtn.addEventListener('click', closeModal);
+        openModalBtn.addEventListener('click', openAddModal);
+
+        searchInput.addEventListener('input', ()=>{ render(); });
+
+        importSampleBtn.addEventListener('click', ()=>{
+            const sample = [
+                {id:1,name:'TechMart Pvt Ltd',email:'info@techmart.com',phone:'9876543210'},
+                {id:2,name:'Global Traders',email:'support@globaltraders.in',phone:'9823456712'},
+                {id:3,name:'Smart Solutions',email:'hello@smartsol.com',phone:'9102234567'}
+            ];
+            vendors = sample; persist(); render();
+        });
+
+        exportBtn.addEventListener('click', ()=>{
+            const blob = new Blob([JSON.stringify(vendors, null, 2)], {type:'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href=url; a.download='vendors.json'; a.click(); URL.revokeObjectURL(url);
+        });
+
+        // accessibility: close modal on ESC
+        window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(); });
+
+        // initialize
+        render();
+
+        // If a user signed in as vendor, ensure they're added or highlighted
+        try {
+            const current = JSON.parse(localStorage.getItem('ims_current_user') || 'null');
+            if(current && current.role === 'vendor'){
+                // add vendor if not present
+                const exists = vendors.find(v=>v.email && v.email.toLowerCase() === (current.email||'').toLowerCase());
+                if(!exists){
+                    const newId = vendors.length ? vendors[vendors.length-1].id + 1 : 1;
+                    vendors.push({ id:newId, name: current.name || current.email, email: current.email, phone: '' });
+                    persist();
+                    render();
+                }
+
+                // show small banner with sign-out
+                const banner = document.createElement('div');
+                banner.style.background = '#e8f5f2'; banner.style.border = '1px solid rgba(0,77,64,0.08)'; banner.style.padding = '.5rem 1rem'; banner.style.borderRadius = '6px'; banner.style.margin = '.5rem 0';
+                banner.innerHTML = `Signed in as <strong>${escapeHtml(current.name || current.email)}</strong> &nbsp; <button id="vendorSignOut" class="btn btn--ghost">Sign out</button>`;
+                vendorsContainer.parentNode.insertBefore(banner, vendorsContainer);
+
+                const signOutBtn = document.getElementById('vendorSignOut');
+                signOutBtn.addEventListener('click', ()=>{
+                    localStorage.removeItem('ims_current_user');
+                    banner.remove();
+                });
+            }
+        } catch(e){ console.warn('Could not parse current user', e); }
+
+        // expose delete for other contexts if needed
+        window.imsDeleteVendor = deleteVendor;
+    })();
+    </script>
+</body>
+</html>

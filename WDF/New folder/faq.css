@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f7f9;
+    color: #333;
+}
+.faq-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    padding: 2rem;
+}
+.faq-container h1 {
+    text-align: center;
+    color: #004d40;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    font-weight: 700;
+}
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.faq-item {
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 1rem;
+    border-radius: 6px;
+    transition: box-shadow 0.3s;
+}
+.faq-item.active {
+    box-shadow: 0 2px 8px rgba(0,77,64,0.08);
+    background: #e0f2f1;
+}
+.faq-question {
+    background: #f4f7f9;
+    color: #004d40;
+    border: none;
+    outline: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    width: 100%;
+    text-align: left;
+    padding: 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    position: relative;
+}
+.faq-question::after {
+    content: '\2304'; /* Unicode for ⌄ Downwards Arrowhead */
+    position: absolute;
+    right: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%) rotate(0deg);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 1rem;
+    color: #004d40;
+}
+.faq-item.active .faq-question::after {
+    transform: translateY(-50%) rotate(180deg);
+}
+.faq-question:hover {
+    background: #e0f2f1;
+    color: #002d25;
+    box-shadow: 0 4px 12px rgba(0,77,64,0.08);
+}
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s, padding 0.3s;
+    opacity: 0;
+    padding: 0 1rem;
+    background: none;
+}
+.faq-item.active .faq-answer {
+    max-height: 500px;
+    opacity: 1;
+    margin-top: 0.5rem;
+    padding: 1rem 1rem 1rem 1rem;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,77,64,0.05);
+    animation: fadeIn 0.4s;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.faq-answer p {
+    color: #555;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+@media (max-width: 768px) {
+    .faq-container {
+        padding: 1rem;
+    }
+    .faq-question {
+        font-size: 1rem;
+        padding: 0.75rem;
+    }
+    .faq-answer {
+        padding: 0 0.5rem;
+    }
+}

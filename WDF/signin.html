@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Inventory Management System</title>
+</head>
+<body>
+    <div data-include="includes/header.html"></div>
+    <div data-include="includes/nav.html"></div>
+    <main>
+        <section>
+            <h1>Sign In</h1>
+            <div class="signin">
+                <form action="#" method="post">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                    
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+
+                    <label style="display:block;margin-top:.5rem;">
+                        <input type="checkbox" id="asVendor"> Sign in as a vendor
+                    </label>
+                    <label id="vendorNameLabel" style="display:none;margin-top:.25rem;">
+                        Display name (optional)
+                        <input type="text" id="vendorDisplayName" placeholder="Vendor or business name" style="display:block;margin-top:.25rem;padding:.4rem;border:1px solid #ccc;border-radius:6px;width:100%">
+                    </label>
+
+                    <button type="submit">Sign In</button>
+                    <p class="form-link">Don't have an account? <a href="signup.html">Sign up here</a>.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p> &copy; 2025 Inventory Management System. All rights reserved.</p>
+        <br>
+        <div class="footer-section">
+        <p><a href="terms-of-service.html">Terms & Conditions</a>
+        <a href="privacy-policy.html">Privacy Policy</a></p>
+        </div>
+    </footer>
+    <div data-include="includes/footer.html"></div>
+    <script src="New folder/include-html.js" defer></script>
+    <script>
+    // Lightweight client-side sign-in stub: stores current user in localStorage.
+    (function(){
+        function deriveNameFromEmail(email){
+            if(!email) return '';
+            const local = email.split('@')[0];
+            return local.split(/[._\-]/).map(p => p.charAt(0).toUpperCase()+p.slice(1)).join(' ');
+        }
+
+        document.addEventListener('DOMContentLoaded', ()=>{
+            const form = document.querySelector('.signin form');
+            const asVendor = document.getElementById('asVendor');
+            const vendorNameLabel = document.getElementById('vendorNameLabel');
+            const vendorDisplayName = document.getElementById('vendorDisplayName');
+
+            asVendor.addEventListener('change', ()=>{
+                vendorNameLabel.style.display = asVendor.checked ? 'block' : 'none';
+            });
+
+            form.addEventListener('submit', (e)=>{
+                e.preventDefault();
+                const email = document.getElementById('email').value.trim();
+                const password = document.getElementById('password').value; // no backend — ignored
+                const isVendor = asVendor.checked;
+                const providedName = vendorDisplayName.value.trim();
+                const name = providedName || (isVendor ? deriveNameFromEmail(email) : '');
+
+                const user = { email, role: isVendor ? 'vendor' : 'user', name };
+                localStorage.setItem('ims_current_user', JSON.stringify(user));
+
+                // Redirect: vendor -> vendors page; others -> home
+                if(isVendor) window.location.href = 'vendors.html';
+                else window.location.href = 'index.html';
+            });
+        });
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+/* Image Slider Section Styles */
+.image-slider-section {
+    margin: 2em 0;
+    padding: 2em; /* Increased padding for better spacing */
+    background: #ffffff; /* Aligns with your section background */
+    border-radius: 8px; /* Consistent with your section styles */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); /* Consistent shadow */
+}
+
+.slider-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5em; /* Added more margin */
+    border-bottom: 1px solid #e0e0e0; /* Subtle separator */
+    padding-bottom: 1em;
+}
+
+.slider-header h3 {
+    font-size: 1.5rem;
+    color: #004d40; /* Matches your theme color */
+    font-weight: 700;
+}
+
+.slider-nav button {
+    background: #004d40; /* Matches your theme color */
+    color: #fff;
+    border: none;
+    padding: 0.5em 1em;
+    margin-left: 0.5em;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.2em;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.slider-nav button:hover {
+    background-color: #002d25; /* Darker shade on hover */
+    transform: translateY(-2px);
+}
+
+.image-slider {
+    display: flex;
+    gap: 1.5em; /* Increased gap for better visual separation */
+    margin-top: 1em;
+    overflow: hidden; /* Ensures content stays within the rounded corners */
+}
+
+.slider-item {
+    flex: 1 1 22%; /* Allows items to grow/shrink but aims for 4 across */
+    background: #f9f9f9; /* A slightly different background for item cards */
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    padding: 1em;
+    text-align: center;
+    min-width: 180px; /* Prevents items from becoming too small */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.slider-item:hover {
+    transform: translateY(-5px); /* Add a subtle lift effect on hover */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.slider-item img {
+    width: 100%;
+    height: 140px; /* Slightly taller images */
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 1em; /* Space between image and text */
+}
+
+.slider-item p {
+    margin: 0;
+    font-size: 0.95em;
+    color: #333; /* Resets text-align from your global section p style */
+    text-align: center;
+}
+
+/* Responsive styles for the slider on smaller screens */
+@media (max-width: 800px) {
+    .image-slider {
+        /* This will cause items to stack vertically on smaller screens */
+        flex-direction: column; 
+    }
+    .slider-item {
+        min-width: unset;
+        width: 100%; /* Each item takes full width on mobile */
+    }
+}
